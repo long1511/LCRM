@@ -183,6 +183,13 @@ Pooling uses psycopg 3's `psycopg_pool` through Django's PostgreSQL backend. It 
 | --- | --- | --- | --- |
 | `FCM_SERVICE_ACCOUNT_FILE` | *(empty, push off)* | No. Only to send lead alerts to phones | Path to a Firebase service-account JSON file, read by the API and the Celery worker. New in django-crm 1.39.0. With it set, lead alerts are also pushed through Firebase Cloud Messaging to the Android phones members have signed in on; empty, missing or not a service-account file, nothing is queued for push and in-app notifications and emails work as before. Only a phone app built with the same Firebase project receives the pushes, so a self-hosted server cannot push to the Play Store app. The file holds a private key: keep it out of the repository and readable only by the app's user. See [Push to phones](../features/lead-alerts.md#push-to-phones). |
 
+### AI weekly report
+
+| Variable | Default | Required | Purpose |
+| --- | --- | --- | --- |
+| `OPENAI_API_KEY` | unset | No | Read into `WEEKLY_REPORT_OPENAI_API_KEY`. With a key, `weekly_reports/narrative.py` asks OpenAI to write the weekly summary from the computed metrics; any number in the answer that is not in the metrics is dropped, and a failed or invalid answer falls back to the rule-based summary. Unset, every report uses the rule-based summary and nothing leaves the server. Member names are replaced with `M1`, `M2`... before the request. |
+| `WEEKLY_REPORT_MODEL` | `gpt-4o-mini` | No | OpenAI model used for the weekly summary. Ignored without `OPENAI_API_KEY`. |
+
 ### Docker bootstrap (not read by `crm/settings.py`)
 
 | Variable | Default | Required | Purpose |
