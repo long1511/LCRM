@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/long1511/LCRM/discussions/categories/q-a
+    about: Get help with installing, configuring or using BottleCRM.
+  - name: Report a security problem
+    url: https://github.com/long1511/LCRM/security/advisories/new
+    about: Report it privately. Please do not open a public issue.

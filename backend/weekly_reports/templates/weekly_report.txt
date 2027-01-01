@@ -1,0 +1,17 @@
+{% autoescape off %}{{ org_name }}: week of {{ week_start|date:"j M Y" }}
+
+{{ narrative.headline }}
+{% if narrative.highlights %}
+Highlights
+{% for line in narrative.highlights %}- {{ line }}
+{% endfor %}{% endif %}{% if narrative.risks %}
+Risks
+{% for line in narrative.risks %}- {{ line }}
+{% endfor %}{% endif %}{% if narrative.actions %}
+Next steps
+{% for line in narrative.actions %}- {{ line }}
+{% endfor %}{% endif %}
+{% if source == "ai" %}Written by an AI model from this week's numbers only. Every number was checked against the database.{% else %}Written from this week's numbers by fixed rules.{% endif %}
+
+You get this because you administer {{ org_name }}.
+{% endautoescape %}
