@@ -1,6 +1,8 @@
 name: CI
 
 on:
+  # Manual runs, for when a push changes nothing the path filters below match.
+  workflow_dispatch:
   push:
     # Every branch, not just master. `pull_request` below already gates the
     # merge, so the branch filter here only decided whether work-in-progress
